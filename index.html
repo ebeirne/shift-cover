@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Shift Cover</title>
+<meta name="description" content="When someone calls out, Shift Cover texts the right people in English or Spanish, reads the replies, and keeps the written yes and the extra pay the Fair Workweek law requires.">
+<meta property="og:title" content="Shift Cover: cover a callout with one text">
+<meta property="og:description" content="When someone calls out, Shift Cover texts the right people in English or Spanish, reads the replies, and keeps the written yes and the extra pay the Fair Workweek law requires.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ebeirne.github.io/shift-cover/">
+<meta property="og:image" content="https://ebeirne.github.io/shift-cover/card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#ffffff;--fg:#000000;--dim:#5e5e5e;--faint:#e9e9e9;--inv-bg:#000000;--inv-fg:#ffffff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000000;--fg:#ffffff;--dim:#a6a6a6;--faint:#1c1c1c;--inv-bg:#ffffff;--inv-fg:#000000;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#000000;--fg:#ffffff;--dim:#a6a6a6;--faint:#1c1c1c;--inv-bg:#ffffff;--inv-fg:#000000;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--fg);font:400 clamp(18px,1.5vw,21px)/1.42 "Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.011em;margin:0;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));-webkit-font-smoothing:antialiased}
+::selection{background:var(--fg);color:var(--bg)}
+.wrap{max-width:1280px;margin:0 auto}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:1px}
+h1,h2,h3,h4{font-weight:600;margin:0;text-wrap:balance}
+h1{font-size:clamp(54px,12.5vw,188px);line-height:.86;letter-spacing:-.058em}
+h2{font-size:clamp(40px,7.4vw,112px);line-height:.9;letter-spacing:-.05em}
+h3{font-size:clamp(28px,3.8vw,52px);line-height:.98;letter-spacing:-.035em}
+h4{font-size:clamp(21px,2vw,26px);line-height:1.1;letter-spacing:-.02em}
+p{margin:0;max-width:38ch}
+.lede{font-size:clamp(23px,2.7vw,36px);line-height:1.14;letter-spacing:-.025em;max-width:26ch}
+.dim{color:var(--dim)}
+.small{font-size:15px;line-height:1.4;letter-spacing:0}
+.stack{display:grid;gap:clamp(20px,3vw,36px)}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(28px,5vw,72px)}
+.grid2>*,.stack>*{min-width:0}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:18px calc(18px + 0px);font-weight:500}
+header.top .name{font-size:19px;letter-spacing:-.02em;text-decoration:none}
+.hero{padding-block:clamp(48px,11vw,170px) clamp(40px,8vw,120px);display:grid;gap:clamp(24px,4vw,48px)}
+section.band{border-top:1px solid var(--fg);padding-block:clamp(56px,10vw,150px);display:grid;gap:clamp(24px,4vw,48px)}
+footer.end{border-top:1px solid var(--fg);padding-block:28px 48px;display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;font-size:15px}
+hr{border:0;border-top:1px solid var(--fg);margin:0}
+/* reveal */
+[data-reveal]{transition:transform .9s cubic-bezier(.2,.7,.1,1)}
+[data-reveal].armed{transform:translateY(36px)}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:56px;padding:0 26px;border:1.5px solid var(--fg);background:transparent;color:var(--fg);
+  font-family:inherit;font-weight:500;font-size:clamp(18px,1.6vw,21px);line-height:1;letter-spacing:-.015em;text-decoration:none;cursor:pointer;border-radius:0;transition:background .14s,color .14s}
+.btn:hover,.btn:focus-visible,.btn.solid{background:var(--fg);color:var(--bg)}
+.btn.solid:hover{background:transparent;color:var(--fg)}
+.btn:active{transform:translateY(1px)}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+/* big choice rows */
+.opts{display:grid;border-top:1px solid var(--fg)}
+.opts>button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-bottom:1px solid var(--fg);
+  padding:clamp(14px,2vw,22px) 0;font-weight:600;font-size:clamp(26px,3.6vw,48px);line-height:1;letter-spacing:-.035em;transition:background .14s,color .14s,padding .2s}
+.opts>button::after{content:attr(data-k);font-size:15px;font-weight:500;letter-spacing:0;opacity:.55}
+.opts>button:hover,.opts>button:focus-visible{background:var(--fg);color:var(--bg);padding-left:14px;padding-right:14px;outline:none}
+.opts>button[aria-pressed="true"]{background:var(--fg);color:var(--bg);padding-left:14px;padding-right:14px}
+.opts.small>button{font-size:clamp(20px,2.2vw,28px)}
+/* fields */
+.field{display:grid;gap:8px}
+.field>span{font-size:16px;font-weight:500;color:var(--dim)}
+.field input,.field select,.field textarea{width:100%;min-width:0;border:0;border-bottom:2px solid var(--fg);border-radius:0;background:transparent;color:var(--fg);padding:6px 0 10px;
+  font-family:inherit;font-weight:600;font-size:clamp(28px,3.6vw,48px);line-height:1.05;letter-spacing:-.035em;outline:none;-webkit-appearance:none;appearance:none}
+.field textarea{font-size:clamp(22px,2.4vw,30px);line-height:1.2;resize:vertical;min-height:3.6em}
+.field input::placeholder,.field textarea::placeholder{color:var(--dim);opacity:.6}
+.field input:focus,.field select:focus,.field textarea:focus{border-bottom-width:5px;padding-bottom:7px}
+input[type=range]{width:100%;accent-color:var(--fg)}
+input[type=checkbox]{accent-color:var(--fg);width:22px;height:22px}
+/* numbers */
+.num{font-weight:600;font-size:clamp(84px,19vw,280px);line-height:.82;letter-spacing:-.065em;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:clip}
+.num.mid{font-size:clamp(56px,10vw,150px)}
+/* rows that invert */
+ul.rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--fg)}
+ul.rows>li{border-bottom:1px solid var(--fg);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:18px 0;transition:background .14s,color .14s,padding .2s}
+ul.rows>li:hover{background:var(--fg);color:var(--bg);padding-left:14px;padding-right:14px}
+ul.rows>li:hover .dim{color:inherit;opacity:.7}
+ul.rows>li>a{grid-column:1/-1}
+/* box that inverts */
+.inv{background:var(--fg);color:var(--bg)}
+.inv .dim{color:inherit;opacity:.7}
+.inv .btn{border-color:var(--bg);color:var(--bg)}
+.inv .btn:hover{background:var(--bg);color:var(--fg)}
+.boxed{border:1.5px solid var(--fg);padding:clamp(20px,3vw,36px)}
+/* theme toggle */
+.theme{all:unset;cursor:pointer;font-weight:500;font-size:16px;border-bottom:1px solid currentColor;line-height:1.3}
+@media (prefers-reduced-motion:reduce){[data-reveal],[data-reveal].armed{transform:none;transition:none}}
+@media (max-width:600px){header.top{padding-block:14px}.btn{width:100%}}
+
+
+.hero{padding-block:clamp(28px,6vw,72px) clamp(40px,7vw,96px);gap:clamp(18px,3vw,32px)}
+.hero h1{font-size:clamp(46px,7.6vw,118px);line-height:.9;max-width:11ch}
+.sub{font-size:clamp(19px,1.8vw,23px);color:var(--dim)}
+.stage{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:clamp(28px,6vw,96px);align-items:start}
+@media (max-width:760px){.stage{grid-template-columns:minmax(0,1fr)}}
+.phone{border:1.5px solid var(--fg);border-radius:30px;padding:18px 16px;display:grid;gap:10px;min-width:0;min-height:430px;align-content:start}
+.phone .bar{display:flex;justify-content:space-between;font-size:14px;color:var(--dim);border-bottom:1px solid var(--faint);padding-bottom:8px}
+.alert{border:1.5px solid var(--fg);border-radius:16px;padding:12px 14px;display:grid;gap:4px}
+.alert b{font-size:20px;letter-spacing:-.02em}
+.alert span{font-size:15px;color:var(--dim)}
+.go{all:unset;cursor:pointer;text-align:center;background:var(--fg);color:var(--bg);border-radius:14px;padding:14px;font-weight:600;font-size:19px}
+.go:disabled{opacity:.35;cursor:default}
+.msg{display:grid;gap:2px;max-width:88%;animation:in .35s ease both}
+.msg.out{justify-self:start}.msg.in{justify-self:end;text-align:right}
+.msg .who{font-size:12px;color:var(--dim)}
+.msg .b{padding:9px 14px;border-radius:18px;font-size:17px;line-height:1.25}
+.msg.out .b{border:1.5px solid var(--fg);border-bottom-left-radius:5px}
+.msg.in .b{background:var(--fg);color:var(--bg);border-bottom-right-radius:5px}
+.msg .tag{font-size:12px;font-weight:600}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){.msg{animation:none}}
+.state{font-weight:700;font-size:clamp(70px,12vw,176px);line-height:.84;letter-spacing:-.065em}
+.state-sub{font-size:clamp(21px,2.2vw,30px);font-weight:600;letter-spacing:-.03em;margin-top:14px}
+.crew{list-style:none;margin:22px 0 0;padding:0;border-top:1px solid var(--fg)}
+.crew li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--faint);font-size:18px}
+.crew li .s{font-weight:600}
+.crew li.covered{background:var(--fg);color:var(--bg);padding-inline:12px;border-color:var(--fg)}
+.try{margin-top:18px;display:grid;gap:8px}
+.try input{border:0;border-bottom:2px solid var(--fg);background:transparent;color:var(--fg);font:inherit;font-size:20px;padding:6px 0;outline:none;min-width:0;width:100%}
+.receipt{border:1.5px solid var(--fg);padding:clamp(18px,3vw,30px);display:grid;gap:10px;font-variant-numeric:tabular-nums;max-width:560px}
+.receipt .r{display:flex;gap:10px;align-items:baseline;font-size:clamp(17px,1.7vw,21px)}
+.receipt .r .dots{flex:1;border-bottom:2px dotted var(--fg);transform:translateY(-5px);min-width:16px}
+.receipt .head{display:flex;justify-content:space-between;font-size:14px;color:var(--dim);border-bottom:1px solid var(--fg);padding-bottom:10px}
+.receipt q{font-weight:600}
+.big1{font-weight:700;font-size:clamp(76px,15vw,220px);line-height:.84;letter-spacing:-.065em}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:0;border-top:1px solid var(--fg)}
+.steps li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:baseline;border-bottom:1px solid var(--fg);padding:18px 0}
+.steps li b{font-size:clamp(40px,6vw,80px);line-height:.9;letter-spacing:-.05em}
+.steps li h3{margin-bottom:6px}
+.mail{font-weight:600;user-select:all}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+<header class="top"><a class="name" href="#top">Shift Cover</a>
+  <nav class="row"><a href="#talk">Talk to us</a><button class="theme" type="button">Dark</button></nav></header>
+<main id="top">
+<section class="hero">
+  <h1>Cover a callout with one text.</h1>
+  <p class="sub">For fast-food shift managers in New York City.</p>
+  <div class="stage">
+    <div class="phone" aria-label="Manager’s phone">
+      <div class="bar"><span id="clock">3:40 pm</span><span>Shift Cover</span></div>
+      <div class="alert"><b>Maria called out.</b><span>Tonight, 4 pm to close. Needs 1 person.</span></div>
+      <button class="go" id="go" type="button">Text the crew</button>
+      <div id="thread" aria-live="polite"></div>
+    </div>
+    <div>
+      <div class="state" id="state">Open</div>
+      <div class="state-sub" id="stateSub">One tap asks the right people.</div>
+      <ul class="crew" id="crew"></ul>
+      <label class="try"><span class="small dim">Reply as Ana and press Enter</span><input id="mine" autocomplete="off" placeholder="ok but only till 9"></label>
+    </div>
+  </div>
+</section>
+
+<section class="band" data-reveal>
+  <h2>Every yes in writing.</h2>
+  <p class="lede">The city needs a worker’s written yes for many late changes. Shift Cover keeps it, word for word, with the time.</p>
+  <div class="receipt" id="receipt">
+    <div class="head"><span>Consent record</span><span id="rDate">Tonight</span></div>
+    <div class="r"><span>Worker</span><span class="dots"></span><span id="rWho">Ana</span></div>
+    <div class="r"><span>Reply</span><span class="dots"></span><q id="rText">sí, ya voy 👍</q></div>
+    <div class="r"><span>Read as</span><span class="dots"></span><span id="rRead">Yes, recorded</span></div>
+    <div class="r"><span>Time</span><span class="dots"></span><span id="rTime">3:48 pm</span></div>
+    <div class="r"><span>Extra pay owed</span><span class="dots"></span><b id="rPay">$15.00</b></div>
+  </div>
+  <p class="small dim">A maybe or a “yes, but” is never recorded as a yes. It comes back to you. The reader is open source: <a href="https://ebeirne.github.io/worker-consent-kit/">test it yourself</a>.</p>
+</section>
+
+<section class="band" data-reveal>
+  <h2>How it works.</h2>
+  <ol class="steps">
+    <li><b>1</b><div><h3>Tap once.</h3><p>Pick the open shift. Shift Cover texts the people who can take it, in English or Spanish.</p></div></li>
+    <li><b>2</b><div><h3>It reads the replies.</h3><p>Plain yes or no is recorded. Anything with a condition, a question or a maybe comes to you.</p></div></li>
+    <li><b>3</b><div><h3>The pay is counted.</h3><p>The extra pay the city requires for the change goes on the record, so payroll gets it right.</p></div></li>
+  </ol>
+</section>
+
+<section class="band" data-reveal>
+  <div><div class="big1">$38.9M</div><h3>Starbucks settled with New York City in December 2025, the largest worker protection settlement in the city's history.</h3></div>
+  <p class="small dim">New York City Fair Workweek law. Extra pay for a late change runs $10 to $100. <a href="https://www.nyc.gov/site/dca/news/032-25/mayor-adams-dcwp-38-million-settlement-starbucks-largest-worker-protection">The city's announcement</a>. A guide, not legal advice.</p>
+</section>
+
+<section class="band" id="talk" data-reveal>
+  <h2>Run stores in New York City?</h2>
+  <p class="lede">The first stores get 30 days free. We fill your callouts and keep the record. Built by a fast-food shift manager in New York.</p>
+  <p class="lede"><a class="mail" href="mailto:ethan.g.beirne@gmail.com?subject=Shift%20Cover%20pilot">ethan.g.beirne@gmail.com</a></p>
+</section>
+</main>
+<footer class="end"><span>Shift Cover. New York City.</span><span class="row"><a href="https://ebeirne.github.io/worker-consent-kit/">Open-source reply reader</a><a href="join/">For crew</a><a href="terms/">Terms</a><a href="privacy/">Privacy</a></span></footer>
+</div>
+
+<script>
+(function(){
+var R=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+// reveal on scroll
+// content is readable at rest; only things below the first screen get armed to rise, and counters start from 0 only when seen
+if('IntersectionObserver' in window&&!R){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.toggle('armed',false);
+  if(e.target.matches('[data-count]'))count(e.target);io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+  $$('[data-reveal]').forEach(function(el){if(el.getBoundingClientRect().top>innerHeight)el.classList.add('armed')});
+  $$('[data-reveal],[data-count]').forEach(function(el){io.observe(el)})}
+function fmt(n,d){return n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})}
+function count(el){var to=parseFloat(el.dataset.count)||0,d=+(el.dataset.dec||0),pre=el.dataset.pre||'',suf=el.dataset.suf||'';
+  if(R){el.textContent=pre+fmt(to,d)+suf;return}var t0=performance.now(),dur=1100,from=parseFloat(el.dataset.from||0);
+  (function f(t){var p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);el.textContent=pre+fmt(from+(to-from)*e,d)+suf;if(p<1)requestAnimationFrame(f)})(t0)}
+window.house={count:function(el,to){el.dataset.from=(parseFloat((el.textContent||'').replace(/[^0-9.\-]/g,''))||0);el.dataset.count=to;count(el)}};
+// pick rows
+$$('.opts').forEach(function(g){var bs=$$('button',g);bs.forEach(function(b,k){if(!b.dataset.k&&bs.length<10)b.dataset.k=String(k+1);
+  b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'true':'false');
+  b.addEventListener('click',function(){bs.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+    document.dispatchEvent(new CustomEvent('pick',{detail:{name:g.dataset.pick||'',value:b.dataset.v||b.textContent.trim(),el:b}}))})})});
+// number keys pick inside the focused or first visible group
+document.addEventListener('keydown',function(e){if(e.metaKey||e.ctrlKey||e.altKey)return;var t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'))return;
+  var n=parseInt(e.key,10);if(!n)return;var g=(t&&t.closest&&t.closest('.opts'))||$$('.opts').filter(function(x){var r=x.getBoundingClientRect();return r.top<innerHeight&&r.bottom>0})[0];
+  if(!g)return;var b=$$('button',g)[n-1];if(b){b.click();b.focus()}});
+// theme toggle
+var root=document.documentElement;function cur(){return root.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}
+function label(){$$('.theme').forEach(function(b){b.textContent=cur()==='dark'?'Light':'Dark'})}
+try{var sv=localStorage.getItem('house-theme');if(sv)root.dataset.theme=sv}catch(e){}
+label();$$('.theme').forEach(function(b){b.addEventListener('click',function(){root.dataset.theme=cur()==='dark'?'light':'dark';try{localStorage.setItem('house-theme',root.dataset.theme)}catch(e){}label()})});
+})();
+</script>
+<script>// Reply reader: decides what a short text reply to "Can you work X? Reply YES or NO" means.
+// Labels: yes, no, conditional, unclear. `sure` is true only when a yes is safe to record without a confirm step.
+(function (root) {
+  var YESPH = /\b(no problem|no prob|np|no worries|not a problem|no hay problema|sin problema|no problemo)\b/g;
+  var NOTSURE = /\b(not sure|no se|no estoy segur[oa]|idk|i dont know|dunno|no idea)\b/;
+  var COND = /\b(but|pero|only|solo|until|till|til|hasta|after|despues|if|unless|a menos|late|tarde|early|temprano|leave at|salir a|come at|come in at|llego|llegar|get there|in an hour|en una hora|not close|no puedo cerrar|instead|mejor)\b|\bsi me\b|\ba las \d|\b\d{1,2}(:\d{2})?\s*(am|pm)?\b/;
+  var QUESTION = /\?\s*$|\b(who is this|whos this|who this|quien es|quien eres|what time|a que hora|how much|cuanto|which store|what store|que tienda|wrong number|numero equivocado|call me|llamame|is this about|es para)\b/;
+  var HEDGE = /\b(maybe|tal vez|quizas?|probably|prob|i might|might|i think|creo que|let me (check|see|ask)|lemme (check|see)|dejame (ver|preguntar|checar)|ill let you know|te aviso|i guess|depends|depende|ask (him|her|them|[a-z]+)|preguntale)\b/;
+  var NO = /\b(no|nope|nah|naw|no+o|cant|cannot|can not|wont|not today|not tonight|not this time|busy|im off|pass|no puedo|no voy|no gracias|imposible|ocupad[oa]|sorry|lo siento|sick|enferm[oa]|class|clase|school|escuela|other job|otro trabajo|noemoji)\b/;
+  var STRONG = ['yes', 'yeah', 'yea', 'yep', 'yup', 'sure', 'ok', 'okay', 'okey', 'k', 'kk', 'bet', 'omw', 'si', 'sip', 'claro', 'dale', 'va', 'vale', 'okis', 'voy', 'puedo', 'yesemoji', 'yesphrase', 'coming', 'absolutely', 'course', 'yessir', 'can', 'alright', 'aight', 'ight', 'gotchu', 'gotcha', 'definitely', 'simon', 'seguro', 'yas', 'yess', 'yesss'];
+  var STRONGPH = /\b(be there|on my way|count me in|got it|got you|say less|i can|de una)\b/;
+  var OK = new Set(STRONG.concat(['i', 'ill', 'come', 'do', 'it', 'got', 'you', 'u', 'count', 'me', 'in', 'be', 'there', 'of', 'thing', 'sir', 'maam', 'on', 'my', 'way', 'say', 'less', 'que', 'work', 'see', 'ya', 'ahi', 'will', 'de', 'una', 'today', 'tonight', 'hoy', 'now', 'ahora', 'shift', 'turno', 'the', 'el', 'that', 'for', 'te', 'lo', 'please', 'pls', 'thanks', 'thx', 'gracias', 'boss', 'jefe', 'jefa', 'bro', 'lol', 'haha', 'cool', 'totally', 'and', 'y', 'ma']));
+  function norm(s) {
+    s = String(s || '').replace(/[‘’']/g, '').replace(/[👍👌✅🙋💯🫡]/gu, ' yesemoji ').replace(/[👎❌]/gu, ' noemoji ').replace(/❓/gu, '?');
+    s = s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+    return s.replace(/[^a-z0-9?:\s]/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+  function read(text) {
+    var s = norm(text);
+    if (!s) return { label: 'unclear', sure: false, why: 'Empty reply' };
+    s = s.replace(YESPH, 'yesphrase');
+    s = s.replace(/\bno (puedo|voy a poder|voy)\b/g, 'noemoji');
+    if (NOTSURE.test(s)) return { label: 'unclear', sure: false, why: 'Says they are not sure' };
+    var toks = s.replace(/\?/g, ' ').split(' ').filter(Boolean);
+    var hasYes = toks.some(function (t) { return STRONG.indexOf(t) >= 0; }) || STRONGPH.test(s);
+    if (COND.test(s)) return { label: 'conditional', sure: false, why: hasYes ? 'Yes, with a change (time, limit or condition)' : 'Offers something different from the shift asked' };
+    if (QUESTION.test(s)) return { label: 'unclear', sure: false, why: 'Asks a question' };
+    if (HEDGE.test(s)) return { label: 'unclear', sure: false, why: 'Hedges (maybe, let me check)' };
+    var hasNo = NO.test(s);
+    if (hasNo && hasYes) return { label: 'unclear', sure: false, why: 'Says yes and no' };
+    if (hasNo) return { label: 'no', sure: true, why: 'Says no' };
+    if (hasYes) {
+      var clean = toks.every(function (t) { return OK.has(t); });
+      return clean ? { label: 'yes', sure: true, why: 'Plain yes' } : { label: 'yes', sure: false, why: 'Sounds like yes, with other words: confirm first' };
+    }
+    return { label: 'unclear', sure: false, why: 'No yes or no found' };
+  }
+  root.readReply = read;
+  if (typeof module !== 'undefined') module.exports = { read: read, norm: norm };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+// New York City Fast Food Fair Workweek extra pay (premiums), as described in the city's FAQ.
+// tier(): days from the day the worker is told to the first day of the posted schedule week.
+// owed(kind, firstDayOfWeek, toldDate, isOvertime, isEmergency) -> dollars of extra pay.
+// kind: cover | late | extra | move | cut | clopen | asked | trade
+// A guide, not legal advice.
+function tier(first,told){var d=Math.round((Date.parse(first+"T00:00:00Z")-Date.parse(told+"T00:00:00Z"))/86400000);return d>14?0:d>7?1:d>1?2:3}
+function owed(kind,first,told,ot,em){
+  if(kind==="asked"||kind==="trade")return 0;
+  if(kind==="clopen")return 100;
+  if(em)return 0;
+  var t=tier(first,told);
+  if(kind==="cut")return [0,20,45,75][t];
+  if(ot&&kind!=="move")return 0;
+  return [0,10,15,15][t];
+}
+
+
+
+(function(){
+var $=function(i){return document.getElementById(i)};
+var CREW=[{n:'Luis',r:'can’t, I have class'},{n:'Priya',r:'ok but only till 9'},{n:'Ana',r:'sí, ya voy 👍'},{n:'Danny',r:''}];
+var t0=new Date();t0.setHours(15,40,0,0);
+function tm(min){var d=new Date(t0.getTime()+min*60000),h=d.getHours(),m=d.getMinutes();return ((h%12)||12)+':'+(m<10?'0':'')+m+' '+(h<12?'am':'pm')}
+function crew(st){$('crew').innerHTML='';CREW.forEach(function(c){var li=document.createElement('li');var a=document.createElement('span');a.textContent=c.n;var s=document.createElement('span');s.className='s';s.textContent=st[c.n]||'Not asked';li.appendChild(a);li.appendChild(s);if(st[c.n]==='Covered')li.className='covered';$('crew').appendChild(li)})}
+crew({});
+function bubble(dir,who,text,tag){var d=document.createElement('div');d.className='msg '+dir;var w=document.createElement('span');w.className='who';w.textContent=who;var b=document.createElement('span');b.className='b';b.textContent=text;d.appendChild(w);d.appendChild(b);if(tag){var g=document.createElement('span');g.className='tag';g.textContent=tag;d.appendChild(g)}$('thread').appendChild(d)}
+function label(r){if(r.label==='yes'&&r.sure)return 'Yes, recorded';if(r.label==='yes')return 'Sounds like yes, confirm sent';if(r.label==='no')return 'No, recorded';if(r.label==='conditional')return 'Yes, but: sent to you';return 'Unclear: sent to you'}
+var timers=[];function later(ms,f){timers.push(setTimeout(f,ms))}
+var premium=owed('cover','2026-11-23','2026-11-25');
+function run(anaReply,instant){timers.forEach(clearTimeout);timers=[];$('thread').innerHTML='';$('go').disabled=true;
+  var st={},R=matchMedia('(prefers-reduced-motion: reduce)').matches,k=(R||instant)?0:1;
+  CREW.forEach(function(c){st[c.n]='Asked'});crew(st);$('state').textContent='Asking';$('stateSub').textContent='4 people, the ones under 40 hours this week.';
+  bubble('out','To 4 people','Can you cover 4 pm to close tonight? Reply YES or NO');
+  var list=[['Luis',CREW[0].r,2],['Priya',CREW[1].r,4],['Ana',anaReply,8]],step=0,done=false;
+  list.forEach(function(x){later(k*(900+step*1100),function(){if(done)return;var r=readReply(x[1]);bubble('in',x[0]+', '+tm(x[2]),x[1],label(r));
+      if(r.label==='yes'&&r.sure){done=true;st[x[0]]='Covered';Object.keys(st).forEach(function(n){if(st[n]==='Asked')st[n]='Told it’s covered'});crew(st);
+        $('state').textContent='Covered';$('stateSub').textContent=x[0]+' at '+tm(x[2])+'. Extra pay owed: $'+premium+'.';
+        $('rWho').textContent=x[0];$('rText').textContent=x[1];$('rRead').textContent='Yes, recorded';$('rTime').textContent=tm(x[2]);$('rPay').textContent='$'+premium.toFixed(2);}
+      else{st[x[0]]=r.label==='no'?'No':r.label==='conditional'?'Yes, but':'Asked again';crew(st)}
+      if(x[0]==='Ana'&&!done){$('state').textContent='Still open';$('stateSub').textContent='Nobody gave a plain yes. You decide on Priya’s offer.'}
+      if(x[0]==='Ana')$('go').disabled=false;});step++});
+  $('clock').textContent=tm(0)}
+$('go').onclick=function(){run($('mine').value.trim()||CREW[2].r)};
+$('mine').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();run($('mine').value.trim()||CREW[2].r)}});
+$('rPay').textContent='$'+premium.toFixed(2);
+run(CREW[2].r,true);
+})();
+</script>
+</body>
+</html>
