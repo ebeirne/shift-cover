@@ -133,6 +133,10 @@ ul.rows>li>a{grid-column:1/-1}
 .steps li b{font-size:clamp(40px,6vw,80px);line-height:.9;letter-spacing:-.05em}
 .steps li h3{margin-bottom:6px}
 .mail{font-weight:600;user-select:all}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:clamp(16px,3vw,36px)}
+.ledger2{display:grid;border-top:1px solid var(--fg)}
+.ledger2>div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--fg);padding:14px 0}
+.ledger2 b{font-weight:600;font-size:clamp(28px,3.4vw,48px);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
@@ -186,6 +190,21 @@ ul.rows>li>a{grid-column:1/-1}
 <section class="band" data-reveal>
   <div><div class="big1">$38.9M</div><h3>Starbucks settled with New York City in December 2025, the largest worker protection settlement in the city's history.</h3></div>
   <p class="small dim">New York City Fair Workweek law. Extra pay for a late change runs $10 to $100. <a href="https://www.nyc.gov/site/dca/news/032-25/mayor-adams-dcwp-38-million-settlement-starbucks-largest-worker-protection">The city's announcement</a>. A guide, not legal advice.</p>
+</section>
+
+<section class="band" id="cost" data-reveal>
+  <h2>What callouts cost you.</h2>
+  <div class="calc">
+    <label class="field" for="c-stores"><span>Stores</span><input id="c-stores" type="number" min="1" max="500" value="10" inputmode="numeric"></label>
+    <label class="field" for="c-outs"><span>Callouts per store, per week</span><input id="c-outs" type="number" min="0" max="50" value="3" inputmode="numeric"></label>
+    <label class="field" for="c-min"><span>Minutes a manager spends on each</span><input id="c-min" type="number" min="0" max="240" value="25" inputmode="numeric"></label>
+  </div>
+  <div class="ledger2">
+    <div><span class="dim">Callouts a month</span><b id="o-outs">130</b></div>
+    <div><span class="dim">Manager hours on the phone, a month</span><b id="o-hrs">54</b></div>
+    <div><span class="dim">Changes that need a written yes and a recorded premium</span><b id="o-yes">130</b></div>
+  </div>
+  <p class="small dim">In New York City, a schedule change without the worker's written yes can cost $500 to $1,000 per worker in penalties, on top of the premium. A guide, not legal advice.</p>
 </section>
 
 <section class="band" id="talk" data-reveal>
@@ -315,6 +334,20 @@ $('go').onclick=function(){run($('mine').value.trim()||CREW[2].r)};
 $('mine').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();run($('mine').value.trim()||CREW[2].r)}});
 $('rPay').textContent='$'+premium.toFixed(2);
 run(CREW[2].r,true);
+})();
+
+(function(){
+var $=function(i){return document.getElementById(i)};
+function n(id){var v=parseFloat($(id).value);return isFinite(v)&&v>0?v:0}
+function calc(){var outs=Math.round(n('c-stores')*n('c-outs')*4.33),hrs=Math.round(outs*n('c-min')/60);
+  $('o-outs').textContent=outs.toLocaleString('en-US');$('o-hrs').textContent=hrs.toLocaleString('en-US');$('o-yes').textContent=outs.toLocaleString('en-US')}
+['c-stores','c-outs','c-min'].forEach(function(i){$(i).addEventListener('input',calc)});calc();
+var PUBLIC=/github\.io/.test(location.host)&&!/[?&]test/.test(location.search);
+function hit(k){if(!PUBLIC)return;try{fetch('https://abacus.jasoncameron.dev/hit/ebeirne-shiftcover/'+k).catch(function(){})}catch(e){}}
+hit('visit');
+var go=$('go');if(go)go.addEventListener('click',function(){hit('demo')});
+var m=document.querySelector('a.mail');if(m)m.addEventListener('click',function(){hit('mail')});
+var cs=$('c-stores');if(cs)cs.addEventListener('change',function(){hit('calc')},{once:true});
 })();
 </script>
 </body>
