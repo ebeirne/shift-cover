@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Callout text, free</title>
+<meta name="description" content="Someone called out? Write the open shift once, text everyone who wants hours at the same time, give it to the first yes, and tell the rest it's covered. Free, no sign-up, English and Spanish.">
+<meta property="og:title" content="Someone called out. Send this.">
+<meta property="og:description" content="Free callout text for shift managers: ask everyone at once, first yes gets it, tell the rest it's covered. English and Spanish.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ebeirne.github.io/shift-cover/callout/">
+<meta property="og:image" content="https://ebeirne.github.io/shift-cover/card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#ffffff;--fg:#000000;--dim:#5e5e5e;--faint:#e9e9e9;--inv-bg:#000000;--inv-fg:#ffffff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000000;--fg:#ffffff;--dim:#a6a6a6;--faint:#1c1c1c;--inv-bg:#ffffff;--inv-fg:#000000;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#000000;--fg:#ffffff;--dim:#a6a6a6;--faint:#1c1c1c;--inv-bg:#ffffff;--inv-fg:#000000;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--fg);font:400 clamp(18px,1.5vw,21px)/1.42 "Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.011em;margin:0;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));-webkit-font-smoothing:antialiased}
+::selection{background:var(--fg);color:var(--bg)}
+.wrap{max-width:1280px;margin:0 auto}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:1px}
+h1,h2,h3,h4{font-weight:600;margin:0;text-wrap:balance}
+h1{font-size:clamp(54px,12.5vw,188px);line-height:.86;letter-spacing:-.058em}
+h2{font-size:clamp(40px,7.4vw,112px);line-height:.9;letter-spacing:-.05em}
+h3{font-size:clamp(28px,3.8vw,52px);line-height:.98;letter-spacing:-.035em}
+h4{font-size:clamp(21px,2vw,26px);line-height:1.1;letter-spacing:-.02em}
+p{margin:0;max-width:38ch}
+.lede{font-size:clamp(23px,2.7vw,36px);line-height:1.14;letter-spacing:-.025em;max-width:26ch}
+.dim{color:var(--dim)}
+.small{font-size:15px;line-height:1.4;letter-spacing:0}
+.stack{display:grid;gap:clamp(20px,3vw,36px)}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(28px,5vw,72px)}
+.grid2>*,.stack>*{min-width:0}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:18px calc(18px + 0px);font-weight:500}
+header.top .name{font-size:19px;letter-spacing:-.02em;text-decoration:none}
+.hero{padding-block:clamp(48px,11vw,170px) clamp(40px,8vw,120px);display:grid;gap:clamp(24px,4vw,48px)}
+section.band{border-top:1px solid var(--fg);padding-block:clamp(56px,10vw,150px);display:grid;gap:clamp(24px,4vw,48px)}
+footer.end{border-top:1px solid var(--fg);padding-block:28px 48px;display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;font-size:15px}
+hr{border:0;border-top:1px solid var(--fg);margin:0}
+/* reveal */
+[data-reveal]{transition:transform .9s cubic-bezier(.2,.7,.1,1)}
+[data-reveal].armed{transform:translateY(36px)}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:56px;padding:0 26px;border:1.5px solid var(--fg);background:transparent;color:var(--fg);
+  font-family:inherit;font-weight:500;font-size:clamp(18px,1.6vw,21px);line-height:1;letter-spacing:-.015em;text-decoration:none;cursor:pointer;border-radius:0;transition:background .14s,color .14s}
+.btn:hover,.btn:focus-visible,.btn.solid{background:var(--fg);color:var(--bg)}
+.btn.solid:hover{background:transparent;color:var(--fg)}
+.btn:active{transform:translateY(1px)}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+/* big choice rows */
+.opts{display:grid;border-top:1px solid var(--fg)}
+.opts>button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-bottom:1px solid var(--fg);
+  padding:clamp(14px,2vw,22px) 0;font-weight:600;font-size:clamp(26px,3.6vw,48px);line-height:1;letter-spacing:-.035em;transition:background .14s,color .14s,padding .2s}
+.opts>button::after{content:attr(data-k);font-size:15px;font-weight:500;letter-spacing:0;opacity:.55}
+.opts>button:hover,.opts>button:focus-visible{background:var(--fg);color:var(--bg);padding-left:14px;padding-right:14px;outline:none}
+.opts>button[aria-pressed="true"]{background:var(--fg);color:var(--bg);padding-left:14px;padding-right:14px}
+.opts.small>button{font-size:clamp(20px,2.2vw,28px)}
+/* fields */
+.field{display:grid;gap:8px}
+.field>span{font-size:16px;font-weight:500;color:var(--dim)}
+.field input,.field select,.field textarea{width:100%;min-width:0;border:0;border-bottom:2px solid var(--fg);border-radius:0;background:transparent;color:var(--fg);padding:6px 0 10px;
+  font-family:inherit;font-weight:600;font-size:clamp(28px,3.6vw,48px);line-height:1.05;letter-spacing:-.035em;outline:none;-webkit-appearance:none;appearance:none}
+.field textarea{font-size:clamp(22px,2.4vw,30px);line-height:1.2;resize:vertical;min-height:3.6em}
+.field input::placeholder,.field textarea::placeholder{color:var(--dim);opacity:.6}
+.field input:focus,.field select:focus,.field textarea:focus{border-bottom-width:5px;padding-bottom:7px}
+input[type=range]{width:100%;accent-color:var(--fg)}
+input[type=checkbox]{accent-color:var(--fg);width:22px;height:22px}
+/* numbers */
+.num{font-weight:600;font-size:clamp(84px,19vw,280px);line-height:.82;letter-spacing:-.065em;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:clip}
+.num.mid{font-size:clamp(56px,10vw,150px)}
+/* rows that invert */
+ul.rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--fg)}
+ul.rows>li{border-bottom:1px solid var(--fg);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:18px 0;transition:background .14s,color .14s,padding .2s}
+ul.rows>li:hover{background:var(--fg);color:var(--bg);padding-left:14px;padding-right:14px}
+ul.rows>li:hover .dim{color:inherit;opacity:.7}
+ul.rows>li>a{grid-column:1/-1}
+/* box that inverts */
+.inv{background:var(--fg);color:var(--bg)}
+.inv .dim{color:inherit;opacity:.7}
+.inv .btn{border-color:var(--bg);color:var(--bg)}
+.inv .btn:hover{background:var(--bg);color:var(--fg)}
+.boxed{border:1.5px solid var(--fg);padding:clamp(20px,3vw,36px)}
+/* theme toggle */
+.theme{all:unset;cursor:pointer;font-weight:500;font-size:16px;border-bottom:1px solid currentColor;line-height:1.3}
+@media (prefers-reduced-motion:reduce){[data-reveal],[data-reveal].armed{transform:none;transition:none}}
+@media (max-width:600px){header.top{padding-block:14px}.btn{width:100%}}
+
+
+.doc{padding-block:clamp(28px,5vw,64px) clamp(40px,6vw,80px);display:grid;gap:clamp(18px,2.6vw,28px);max-width:760px}
+.doc h1{font-size:clamp(44px,7vw,96px)}
+.doc h2{font-size:clamp(26px,3vw,38px);letter-spacing:-.03em;margin-top:10px}
+.doc p,.doc li{max-width:62ch}
+.doc ul{margin:0;padding-left:1.2em;display:grid;gap:6px}
+.notice{border:1.5px solid var(--fg);padding:clamp(16px,2.4vw,24px)}
+.by{color:var(--dim);font-weight:500}
+.mail{font-weight:600;user-select:all}
+/* callout page */
+.out{border:1.5px solid var(--fg);padding:clamp(16px,2.4vw,24px);display:grid;gap:14px}
+.out .msg{font-weight:500;font-size:clamp(20px,2.2vw,26px);line-height:1.25;letter-spacing:-.02em;white-space:pre-wrap;user-select:all;overflow-wrap:anywhere}
+.steps{display:grid;gap:clamp(36px,5vw,56px)}
+.step>h2{display:flex;gap:.45em;align-items:baseline}
+.step>h2 b{font-size:.6em;font-weight:600;opacity:.55}
+.opts.small{max-width:560px}
+.btn.sm{min-height:44px;padding:0 16px;font-size:17px}
+ul.crew{list-style:none;margin:0;padding:0;border-top:1px solid var(--fg)}
+ul.crew:empty{display:none}
+ul.crew>li{border-bottom:1px solid var(--fg);display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:space-between;padding:12px 0}
+ul.crew>li .who{font-weight:600;font-size:clamp(20px,2.2vw,26px);letter-spacing:-.02em;min-width:0;overflow-wrap:anywhere}
+ul.crew>li.yes .who::after{content:"  said yes";font-size:15px;font-weight:500;opacity:.7}
+ul.crew>li.yes{background:var(--fg);color:var(--bg);padding-left:12px;padding-right:12px}
+ul.crew>li.yes .btn{border-color:var(--bg);color:var(--bg)}
+.field input.sm{font-size:clamp(22px,2.6vw,32px)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><a class="name" href="../">Shift Cover <span class="by">by Arogo</span></a><button class="theme" type="button">Dark</button></header>
+<main class="doc">
+<h1>Someone called out. Send this.</h1>
+<p class="lede">Free, no sign-up. Write the open shift once, text it to everyone who wants hours at the same time, give it to the first yes, and tell the rest it's covered.</p>
+<p class="small dim">Nothing you type leaves this phone. There's no account, and nothing is sent for you: the texts go from your own Messages app.</p>
+
+<div class="steps">
+<section class="step stack">
+<h2><b>1</b>The open shift</h2>
+<label class="field"><span>When</span><input id="when" class="sm" autocomplete="off" placeholder="tonight 4 pm to close"></label>
+<label class="field"><span>Role (optional)</span><input id="role" class="sm" autocomplete="off" placeholder="cook"></label>
+<label class="field"><span>Store (optional)</span><input id="store" class="sm" autocomplete="off" placeholder="Queens Blvd"></label>
+<label class="field"><span>Extra pay, if any (optional)</span><input id="pay" class="sm" autocomplete="off" placeholder="$15 extra"></label>
+<div class="opts small" data-pick="lang"><button type="button" data-v="en" aria-pressed="true">English</button><button type="button" data-v="es" aria-pressed="false">Español</button><button type="button" data-v="both" aria-pressed="false">Both</button></div>
+</section>
+
+<section class="step stack">
+<h2><b>2</b>Ask everyone at once</h2>
+<div class="out"><div class="msg" id="ask"></div>
+<div class="row"><button class="btn solid sm" type="button" data-copy="ask">Copy</button><a class="btn sm" id="askSms" href="#">Open in Messages</a></div></div>
+<p class="small dim">Send it to the people who want hours, not the group chat, so it doesn't get buried. On an iPhone, picking several people at once makes a group thread. To keep replies private, add your list below and send one tap at a time.</p>
+</section>
+
+<section class="step stack">
+<h2><b>3</b>Your list (optional)</h2>
+<label class="field"><span>One person per line: name, phone</span><textarea id="crew" rows="4" autocomplete="off" placeholder="Ana, 718 555 0100&#10;Luis, 347 555 0101"></textarea></label>
+<p class="small dim">Saved only in this browser, so it's there next time. Tap Text to send each person the ask. When someone says yes, tap Said yes.</p>
+<ul class="crew" id="list"></ul>
+</section>
+
+<section class="step stack" id="after" hidden>
+<h2><b>4</b>Close it out</h2>
+<p>To <b id="yesName"></b>:</p>
+<div class="out"><div class="msg" id="confirm"></div><div class="row"><button class="btn solid sm" type="button" data-copy="confirm">Copy</button><a class="btn sm" id="confirmSms" href="#">Text them</a></div></div>
+<p>To everyone else:</p>
+<div class="out"><div class="msg" id="covered"></div><div class="row"><button class="btn solid sm" type="button" data-copy="covered">Copy</button></div></div>
+<p class="small dim">Or use the Covered buttons in your list to send it one tap at a time.</p>
+</section>
+
+<section class="step stack">
+<h2><b>+</b>Build the list before the next callout</h2>
+<div class="out"><div class="msg" id="signup"></div><div class="row"><button class="btn solid sm" type="button" data-copy="signup">Copy</button></div></div>
+<p class="small dim">Send it once to the whole crew. Everyone who says yes goes on your list.</p>
+</section>
+</div>
+
+<section class="inv notice stack" style="margin-top:clamp(28px,5vw,56px)">
+<h2 style="margin:0">Want it to do this for you?</h2>
+<p>Shift Cover sends the ask by text, reads the replies in English or Spanish, gives the shift to the first clear yes, tells everyone else it's covered, and keeps the written yes. Nobody downloads an app. First stores get 30 days free.</p>
+<p class="row"><a class="btn sm" href="../">How it works</a><a class="btn sm" href="../#talk">Talk to us</a></p>
+</section>
+</main>
+<footer class="end"><span>Shift Cover by <a href="https://text.arogo.app/">Arogo</a>. New York City.</span><span class="row"><a href="../join/">For crew</a><a href="../terms/">Terms</a><a href="../privacy/">Privacy</a></span></footer>
+</div>
+<script>
+(function(){
+function $(s){return document.querySelector(s)}function $$(s){return Array.prototype.slice.call(document.querySelectorAll(s))}
+var root=document.documentElement;function cur(){return root.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}
+function label(){$$('.theme').forEach(function(b){b.textContent=cur()==='dark'?'Light':'Dark'})}
+try{var sv=localStorage.getItem('house-theme');if(sv)root.dataset.theme=sv}catch(e){}
+label();$$('.theme').forEach(function(b){b.addEventListener('click',function(){root.dataset.theme=cur()==='dark'?'light':'dark';try{localStorage.setItem('house-theme',root.dataset.theme)}catch(e){}label()})});
+function hit(k){try{fetch('https://abacus.jasoncameron.dev/hit/ebeirne-shiftcover/'+k).catch(function(){})}catch(e){}}
+hit('callout');
+var lang='en',yes=null,KEY='shiftcover-callout';
+var ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&'ontouchend' in document);
+function sms(num,body){var n=(num||'').replace(/[^\d+]/g,'');return 'sms:'+n+(ios?'&':'?')+'body='+encodeURIComponent(body)}
+function v(id){return ($(id).value||'').trim()}
+function parts(){return {w:v('#when')||'[when]',r:v('#role'),s:v('#store'),p:v('#pay')}}
+function pick(en,es,sep){return lang==='en'?en:lang==='es'?es:en+sep+es}
+function ask(){var x=parts();return pick(
+ 'Open shift'+(x.s?' at '+x.s:'')+': '+(x.r?x.r+', ':'')+x.w+'.'+(x.p?' Pays '+x.p+'.':'')+' Can you take it? Reply YES or NO. First yes gets it. Saying no is totally fine.',
+ 'Turno abierto'+(x.s?' en '+x.s:'')+': '+(x.r?x.r+', ':'')+x.w+'.'+(x.p?' Paga '+x.p+'.':'')+' ¿Puedes tomarlo? Responde SÍ o NO. El primer sí se lo queda. Decir que no está bien.','\n\n')}
+function confirmMsg(){var x=parts();return pick("You're on: "+(x.r?x.r+', ':'')+x.w+(x.s?' at '+x.s:'')+'. Thank you!','Confirmado: '+(x.r?x.r+', ':'')+x.w+(x.s?' en '+x.s:'')+'. ¡Gracias!','\n')}
+function coveredMsg(){var x=parts();return pick('Update: the '+(x.r?x.r+' ':'')+'shift '+x.w+' is covered. Thanks, no need to reply.','Aviso: el turno '+(x.r?'de '+x.r+' ':'')+x.w+' ya está cubierto. Gracias, no hace falta responder.','\n')}
+function signupMsg(){return pick("Quick question for the team: want extra shifts when someone calls out? Reply YES and I'll text you first when one opens. No is fine.",'Pregunta rápida para el equipo: ¿quieres turnos extra cuando alguien no puede venir? Responde SÍ y te escribo primero cuando haya uno. Decir que no está bien.','\n\n')}
+function crew(){return v('#crew').split(/\n+/).map(function(l){var m=l.split(/[,;\t]/);return {name:(m[0]||'').trim(),phone:(m.slice(1).join(' ')||'').trim()}}).filter(function(p){return p.name||p.phone})}
+function btn(tag,text,cls){var b=document.createElement(tag);b.className='btn sm'+(cls?' '+cls:'');b.textContent=text;if(tag==='button')b.type='button';return b}
+function render(){var a=ask();$('#ask').textContent=a;$('#askSms').href=sms('',a);$('#signup').textContent=signupMsg();
+ var list=$('#list');list.textContent='';var people=crew();if(yes!==null&&!people[yes])yes=null;
+ people.forEach(function(p,i){var li=document.createElement('li');if(yes===i)li.className='yes';
+  var who=document.createElement('span');who.className='who';who.textContent=p.name||p.phone;li.appendChild(who);
+  var row=document.createElement('span');row.className='row';
+  if(yes===null){var t=btn('a','Text');t.href=sms(p.phone,a);t.addEventListener('click',function(){hit('callout-send')});row.appendChild(t);
+   var y=btn('button','Said yes');y.addEventListener('click',function(){yes=i;hit('callout-yes');render();$('#after').scrollIntoView({behavior:'smooth',block:'start'})});row.appendChild(y)}
+  else if(yes!==i){var c=btn('a','Covered');c.href=sms(p.phone,coveredMsg());row.appendChild(c)}
+  else{var u=btn('button','Undo');u.addEventListener('click',function(){yes=null;render()});row.appendChild(u)}
+  li.appendChild(row);list.appendChild(li)});
+ var after=$('#after');if(yes!==null){after.hidden=false;var y=people[yes];$('#yesName').textContent=y.name||y.phone;$('#confirm').textContent=confirmMsg();$('#confirmSms').href=sms(y.phone,confirmMsg());$('#covered').textContent=coveredMsg()}else after.hidden=true}
+function setLang(l){lang=l;$$('[data-pick=lang] button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.v===lang?'true':'false')})}
+try{var s=JSON.parse(localStorage.getItem(KEY)||'{}');if(s.crew)$('#crew').value=s.crew;if(s.lang)setLang(s.lang)}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({crew:$('#crew').value,lang:lang}))}catch(e){}}
+['#when','#role','#store','#pay','#crew'].forEach(function(id){$(id).addEventListener('input',function(){if(id==='#crew')yes=null;save();render()})});
+$$('[data-pick=lang] button').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.v);save();render()})});
+$('#askSms').addEventListener('click',function(){hit('callout-send')});
+function sel(el){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r)}
+$$('[data-copy]').forEach(function(b){b.addEventListener('click',function(){var el=$('#'+b.dataset.copy),t=el.textContent,done=function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400)};hit('callout-copy');
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){sel(el);done()})}else{sel(el);done()}})});
+render();
+})();
+</script>
+</body>
+</html>
