@@ -183,7 +183,7 @@ function label(){$$('.theme').forEach(function(b){b.textContent=cur()==='dark'?'
 try{var sv=localStorage.getItem('house-theme');if(sv)root.dataset.theme=sv}catch(e){}
 label();$$('.theme').forEach(function(b){b.addEventListener('click',function(){root.dataset.theme=cur()==='dark'?'light':'dark';try{localStorage.setItem('house-theme',root.dataset.theme)}catch(e){}label()})});
 function hit(k){try{fetch('https://abacus.jasoncameron.dev/hit/ebeirne-shiftcover/'+k).catch(function(){})}catch(e){}}
-hit('callout');
+hit('callout');try{var src=(new URLSearchParams(location.search).get('s')||'').replace(/[^a-z0-9]/gi,'').slice(0,12);if(src)hit('callout-src-'+src)}catch(e){}
 var lang='en',yes=null,KEY='shiftcover-callout';
 var ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&'ontouchend' in document);
 function sms(num,body){var n=(num||'').replace(/[^\d+]/g,'');return 'sms:'+n+(ios?'&':'?')+'body='+encodeURIComponent(body)}
